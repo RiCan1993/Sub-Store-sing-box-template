@@ -73,6 +73,7 @@
       {
         "action": "route",
         "rule_set": [
+          "GeoSite-Docker",
           "GeoSite-GFW",
           "GeoSite-Geolocation-!CN"
         ],
