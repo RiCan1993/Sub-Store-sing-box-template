@@ -210,6 +210,11 @@
       },
       {
         "action": "route",
+        "rule_set": "GeoSite-Docker",
+        "outbound": "🚀 节点选择"
+      },
+      {
+        "action": "route",
         "rule_set": "GeoIP-HK",
         "outbound": "🚀 节点选择"
       },
@@ -277,6 +282,14 @@
         "tag": "GeoIP-CN",
         "type": "remote",
         "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/cn.srs",
+        "format": "binary",
+        "http_client": "🚀 节点选择",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "GeoSite-Docker",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/docker.srs",
         "format": "binary",
         "http_client": "🚀 节点选择",
         "update_interval": "1d"
