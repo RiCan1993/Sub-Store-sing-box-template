@@ -10,9 +10,7 @@
         "predefined": {
           "dns.alidns.com": [
             "223.5.5.5",
-            "223.6.6.6",
-            "2400:3200::1",
-            "2400:3200:baba::1"
+            "223.6.6.6"
           ],
           "dns.google": [
             "8.8.8.8",
@@ -32,6 +30,12 @@
         "server": "dns.google",
         "domain_resolver": "hosts-dns",
         "detour": "🚀 节点选择"
+      },
+      {
+        "tag": "Fake-IP",
+        "type": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
       }
     ],
     "rules": [
@@ -47,19 +51,10 @@
       },
       {
         "action": "route",
-        "clash_mode": "Global",
-        "server": "gg-doh"
-      },
-      {
-        "action": "route",
         "rule_set": [
           "GeoSite-Apple@CN",
           "GeoSite-CN",
           "GeoSite-Geolocation-CN"
-        ],
-        "query_type": [
-          "A",
-          "AAAA"
         ],
         "server": "ali-doh"
       },
@@ -71,28 +66,20 @@
         "action": "reject"
       },
       {
-        "action": "route",
-        "rule_set": [
-          "GeoSite-Docker",
-          "GeoSite-GFW",
-          "GeoSite-Geolocation-!CN"
-        ],
+        "action": "reject",
         "query_type": [
-          "A",
           "AAAA"
-        ],
+        ]
+      },
+      {
+        "action": "route",
+        "clash_mode": "Global",
         "server": "gg-doh"
       }
     ],
     "optimistic": true,
     "final": "gg-doh",
     "strategy": "prefer_ipv4"
-  },
-  "ntp": {
-    "enabled": true,
-    "server": "time.apple.com",
-    "server_port": 123,
-    "interval": "30m"
   },
   "http_clients": [
     {
@@ -176,6 +163,11 @@
       },
       {
         "action": "route",
+        "rule_set": "GeoIP-Private",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "action": "route",
         "clash_mode": "Direct",
         "outbound": "🎯 全球直连"
       },
@@ -191,11 +183,6 @@
       },
       {
         "action": "route",
-        "protocol": "quic",
-        "outbound": "🛑 全球拦截"
-      },
-      {
-        "action": "route",
         "rule_set": [
           "GeoSite-Ads-All"
         ],
@@ -203,16 +190,33 @@
       },
       {
         "action": "route",
-        "rule_set": "GeoIP-Private",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "resolve"
+        "rule_set": "GeoSite-Docker",
+        "outbound": "🚀 节点选择"
       },
       {
         "action": "route",
-        "rule_set": "GeoSite-Docker",
+        "rule_set": [
+          "GeoSite-Apple@CN",
+          "GeoSite-CN",
+          "GeoSite-Geolocation-CN"
+        ],
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "action": "route",
+        "protocol": "quic",
+        "outbound": "🛑 全球拦截"
+      },
+      {
+        "action": "route",
+        "rule_set": [
+          "GeoSite-GFW",
+          "GeoSite-Geolocation-!CN"
+        ],
         "outbound": "🚀 节点选择"
+      },
+      {
+        "action": "resolve"
       },
       {
         "action": "route",
@@ -223,31 +227,6 @@
         "action": "route",
         "rule_set": "GeoIP-CN",
         "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "route",
-        "rule_set": "GeoSite-Apple@CN",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "route",
-        "rule_set": "GeoSite-CN",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "route",
-        "rule_set": "GeoSite-Geolocation-CN",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "route",
-        "rule_set": "GeoSite-GFW",
-        "outbound": "🚀 节点选择"
-      },
-      {
-        "action": "route",
-        "rule_set": "GeoSite-Geolocation-!CN",
-        "outbound": "🚀 节点选择"
       }
     ],
     "final": "🐟 漏网之鱼",
