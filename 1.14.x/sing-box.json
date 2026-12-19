@@ -10,7 +10,9 @@
         "predefined": {
           "dns.alidns.com": [
             "223.5.5.5",
-            "223.6.6.6"
+            "223.6.6.6",
+            "2400:3200::1",
+            "2400:3200:baba::1"
           ],
           "dns.google": [
             "8.8.8.8",
@@ -43,11 +45,6 @@
         "action": "route",
         "server": "hosts-dns",
         "preferred_by": "hosts-dns"
-      },
-      {
-        "action": "route",
-        "clash_mode": "Direct",
-        "server": "ali-doh"
       },
       {
         "action": "route",
@@ -98,6 +95,7 @@
       "mtu": 1400,
       "auto_route": true,
       "strict_route": false,
+      "dns_mode": "hijack",
       "platform": {
         "http_proxy": {
           "enabled": true,
@@ -165,16 +163,6 @@
         "action": "route",
         "rule_set": "GeoIP-Private",
         "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "route",
-        "clash_mode": "Direct",
-        "outbound": "🎯 全球直连"
-      },
-      {
-        "action": "route",
-        "clash_mode": "Global",
-        "outbound": "🚀 节点选择"
       },
       {
         "action": "route",
